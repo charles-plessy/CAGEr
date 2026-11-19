@@ -1,16 +1,4 @@
-# Changes in version 2.19.2 (01/11/2026)
-
-BUG FIXES
-
-- Fix `plotReverseCumulatives(group = "sampleLabels")`, which failed with
-  `'by' must specify a uniquely valid column` since _S4Vectors_ 0.51.8 stopped
-  de-duplicating column names in `as.data.frame()` of a _DataFrame_: the
-  `sampleLabels` column was selected twice.
-- Remove the `utils::data` import, which clashed with the new `data()` generic
-  of _BiocGenerics_ and caused a `replacing previous import` warning at load
-  time.  `importPublicData()` now calls `utils::data()` explicitly.
-
-# Changes in version 2.19.1 (23/10/2026)
+# Changes in version 2.20.0 (25/11/2026)
 
 BACKWARDS-INCOMPATIBLE CHANGES
 
@@ -29,18 +17,24 @@ BACKWARDS-INCOMPATIBLE CHANGES
 
 BUG FIXES
 
-- Fix vignette build with recent _S4Vectors_, whose `table()` method for _Rle_
-  objects does not accept the `useNA` argument anymore.
+- Fix `plotReverseCumulatives(group = "sampleLabels")`, which failed with since
+  _S4Vectors_ 0.51.8 stopped de-duplicating column names in `as.data.frame()`
+  of a _DataFrame_.
+- Removed the `utils::data` import, which clashed with` BiocGenerics::data()`
+  and caused a `replacing previous import` warning at load time.
+- Fixed vignette build with recent _S4Vectors_, whose `table()` method for
+  _Rle_ objects does not accept the `useNA` argument anymore.
 
 OTHER CHANGES
 
 - Accelerated `paraclu()` ~10×, and `distclu()` and `aggregateTagClusters()`
-  2–4×, with unchanged results.  Clusters that do not overlap any CTSS now
-  stop the computation with an explicit error message.
-- Accelerated `exportToTrack()` 10–30× when `qLow` and `qUp` are given, with
-  unchanged results.
+  2–4×.  Clusters that do not overlap any CTSS now stop the computation with an
+  explicit error message.
+- Accelerated `exportToTrack()` 10–30× when `qLow` and `qUp` are given.
 
-# Changes in version 2.16.0 (29/10/2025)
+# No changes in version 2.18.0 (29/04/2026)
+
+# Changes in version 2.16.0 (30/10/2025)
 
 NEW FEATURES
 
