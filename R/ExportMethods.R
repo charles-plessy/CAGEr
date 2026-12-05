@@ -545,9 +545,11 @@ function( object, what, qLow, qUp, colorByExpressionProfile, oneTrack) {
     stop("Coloring by expression profile is disabled for the moment.")
   } else {
     included <- object$filteredCTSSidx
-    if (is.null(included))
-      included <- rep(TRUE, length(object))
-    object$itemRgb <- ifelse(included, "black", "grey50")
+    if (is.null(included)) {
+      object$itemRgb <- rep("black", length(object))
+    } else {
+      object$itemRgb <- ifelse(included, "black", "grey50")
+    }
   }
   if (is.null(score(object))) score(object) <- 0L
   trk <- exportToTrack( GRanges(object), qLow = qLow, qUp = qUp
