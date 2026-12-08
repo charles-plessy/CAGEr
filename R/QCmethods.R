@@ -35,10 +35,16 @@ setMethod("summariseChrExpr", "CAGEexp", function(object) {
   seqNameTotals <- as.matrix(as.data.frame(seqNameTotals))
   seqNameTotals[is.na(seqNameTotals)] <- 0
   seqNameTotals.norm <- prop.table(seqNameTotals, margin = 2) * 100
+  ref <- genomeName(object)
+  chromosomeInfo <- if (is.null(ref)) {
+    seqinfo(CTSScoordinatesGR(object))
+  } else {
+    seqinfo(getRefGenome(ref))
+  }
   seqNameTotalsSE(object) <-
     SummarizedExperiment( assays  = SimpleList( counts = seqNameTotals
                                               , norm   = seqNameTotals.norm)
-                        , rowData = DataFrame(as.data.frame(seqinfo(getRefGenome(genomeName(object))))))
+                        , rowData = DataFrame(as.data.frame(chromosomeInfo)))
   validObject(object)
   object
 })
