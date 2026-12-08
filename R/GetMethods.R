@@ -512,6 +512,8 @@ setMethod("filteredCTSSidx", "CAGEexp", function (object){
 #' the dominant TSS, and (if applicable) interquantile width of the consensus
 #' clusters in the specified sample or otherwise, sample-agnostic information is
 #' returned.
+#' `qLow` and `qUp` describe the interquantile width. They do not change the
+#' dominant CTSS.
 #' 
 #' @author Vanja Haberle
 #' @author Charles Plessy
