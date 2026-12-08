@@ -499,9 +499,11 @@ setMethod("filteredCTSSidx", "CAGEexp", function (object){
 #' @param qLow,qUp Lower and upper quantiles to compute interquantile width.
 #' 
 #' @return `consensusClustersGR` returns a [`ConsensusClusters`] object, which
-#' wraps the [`GRanges`] class.  The `score` columns indicates the
-#' normalised expression value of each cluster, either across all samples
-#' (`sample = NULL`), or for the selected sample.  The legacy `tpm` column may
+#' wraps the [`GRanges`] class. The `score` column gives the normalised
+#' expression of each cluster in the selected sample. When `sample = NULL`,
+#' it sums the normalised expression across samples, without renormalising
+#' the pooled scores. The sum of all cluster scores can therefore exceed
+#' one million. The legacy `tpm` column may
 #' be removed in the future.  When `sample` argument is
 #' NOT specified, total CAGE signal across all CAGE datasets (samples) is
 #' returned in the `tpm` column.  When `sample` argument is specified, the `tpm`

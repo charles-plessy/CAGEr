@@ -25,9 +25,11 @@ which to extract sample-specific information on consensus clusters.}
 }
 \value{
 \code{consensusClustersGR} returns a \code{\link{ConsensusClusters}} object, which
-wraps the \code{\link[GenomicRanges:GRanges]{GRanges}} class.  The \code{score} columns indicates the
-normalised expression value of each cluster, either across all samples
-(\code{sample = NULL}), or for the selected sample.  The legacy \code{tpm} column may
+wraps the \code{\link[GenomicRanges:GRanges]{GRanges}} class. The \code{score} column gives the normalised
+expression of each cluster in the selected sample. When \code{sample = NULL},
+it sums the normalised expression across samples, without renormalising
+the pooled scores. The sum of all cluster scores can therefore exceed
+one million. The legacy \code{tpm} column may
 be removed in the future.  When \code{sample} argument is
 NOT specified, total CAGE signal across all CAGE datasets (samples) is
 returned in the \code{tpm} column.  When \code{sample} argument is specified, the \code{tpm}
