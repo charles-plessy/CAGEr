@@ -509,9 +509,11 @@ setMethod("filteredCTSSidx", "CAGEexp", function (object){
 #' returned in the `tpm` column.  When `sample` argument is specified, the `tpm`
 #' column contains CAGE signal of consensus clusters in that specific sample.
 #' In addition, sample-specific information  is returned, including position of
-#' the dominant TSS, and (if applicable) interquantile width of the consensus
+#' the dominant CTSS, and (if applicable) interquantile width of the consensus
 #' clusters in the specified sample or otherwise, sample-agnostic information is
 #' returned.
+#' `qLow` and `qUp` describe the interquantile width. They do not change the
+#' dominant CTSS.
 #' 
 #' @author Vanja Haberle
 #' @author Charles Plessy

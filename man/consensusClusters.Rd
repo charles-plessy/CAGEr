@@ -35,9 +35,11 @@ NOT specified, total CAGE signal across all CAGE datasets (samples) is
 returned in the \code{tpm} column.  When \code{sample} argument is specified, the \code{tpm}
 column contains CAGE signal of consensus clusters in that specific sample.
 In addition, sample-specific information  is returned, including position of
-the dominant TSS, and (if applicable) interquantile width of the consensus
+the dominant CTSS, and (if applicable) interquantile width of the consensus
 clusters in the specified sample or otherwise, sample-agnostic information is
 returned.
+\code{qLow} and \code{qUp} describe the interquantile width. They do not change
+the dominant CTSS.
 
 \code{consensusClustersSE} returns the \code{\link[SummarizedExperiment:SummarizedExperiment]{SummarizedExperiment}} stored
 in the \code{consensusClusters} experiment slot of the CAGEexp object.
